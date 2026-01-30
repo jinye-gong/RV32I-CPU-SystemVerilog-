@@ -1,6 +1,28 @@
 # RV32I CPU (SystemVerilog)
 
----
+## English Description
+
+### Overview
+This repository contains a **SystemVerilog** implementation of a **32-bit RISC-V RV32I CPU**, including a datapath and an FSM-based controller. The design integrates an SRAM interface with **byte-enable** and **ready/latency behavior**, and is verified via simulation and (optionally) FPGA deployment.
+
+### Repository Structure
+- `rtl/`: CPU and system RTL
+  - `processor_dp.sv`: datapath
+  - `processor_controller.sv`: controller (FSM)
+  - `alu.sv` / `rf.sv` / `imm_gen.sv` / `programcounter.sv`
+  - `memory_controller.sv` / `sram_memory.sv`
+  - `processor_top.sv` / `processorandmemory.sv` / `completesystem.sv`
+  - `processormemory_tb.sv` / `memory_tb.sv`: system-level testbenches (depending on project setup)
+- `tb/`: module-level testbenches
+- `CPU_FINAL_VERSION/`: Vivado project (FPGA top, SRAM IP, constraints, simulation scripts)
+
+### Supported Instructions (RV32I Subset)
+Implements common RV32I instruction types (refer to RTL for exact coverage):
+- R-type / I-type ALU ops
+- Loads/Stores (SB/SH/SW, LB/LH/LW, etc.)
+- Branches (BEQ/BNE/BLT/BGE/BLTU/BGEU)
+- Jumps (JAL/JALR)
+- U-type (LUI/AUIPC)
 
 ## 中文介绍
 
@@ -15,7 +37,7 @@
   - `memory_controller.sv` / `sram_memory.sv`
   - `processor_top.sv` / `processorandmemory.sv` / `completesystem.sv`
   - `processormemory_tb.sv` / `memory_tb.sv`：系统级 testbench（如工程设置）
-- `tb/`：模块级 testbench（如 `alu_tb.sv`）
+- `tb/`：模块级 testbench
 - `CPU_FINAL_VERSION/`：Vivado 工程（含 FPGA 顶层、SRAM IP、约束与仿真脚本）
 
 ### 支持指令（RV32I 子集）
